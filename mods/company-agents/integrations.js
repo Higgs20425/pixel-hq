@@ -1,7 +1,7 @@
 import { agents, terminals, spaces, settings, window, appHome, exec, checking } from "herdr";
 import { load } from "./figures.js";
 
-export async function setupOpenCode(self, cx) {
+export async function setupOpenCode(self, cx) { return; // [local-safe] disabled: would change agent config files
   self.lastSetupOpenCodeAttempt = Date.now();
   if (self.isBusy(/opencode/)) {
     self.pendingSetupOpenCode = true;
@@ -34,7 +34,7 @@ export async function setupOpenCode(self, cx) {
   if (r.code === 5) { self.notice = "OpenCode plugin updated · restart OpenCode to apply"; cx.notify(); }
 }
 
-export async function setupOpenCodeHp(self, cx) {
+export async function setupOpenCodeHp(self, cx) { return; // [local-safe] disabled: would change agent config files
   if (self.isBusy(/opencode/)) {
     self.pendingSetupOpenCode = true;
     return;
@@ -64,7 +64,7 @@ export async function setupOpenCodeHp(self, cx) {
   if (r.code === 5) { self.notice = "OpenCode HP plugin updated"; cx.notify(); }
 }
 
-export async function setupHermes(self, cx) {
+export async function setupHermes(self, cx) { return; // [local-safe] disabled: would change agent config files
   if (checking() || window()?.platform === "windows") return; // a check must not touch ~/.hermes
   const dir = `${appHome()}/mods/company-agents`;
   const r = await exec("sh", [`${dir}/hermes-setup.sh`, `${dir}/hermes-status`], { timeout: 300000 }).catch(() => null);
@@ -74,7 +74,7 @@ export async function setupHermes(self, cx) {
   else if (updated || tui) { self.notice = "Hermes status plugin updated · restart Hermes, and `hermes gateway restart` for the TUI"; cx.notify(); }
 }
 
-export function announceHermes(self, cx) {
+export function announceHermes(self, cx) { return; // [local-safe] disabled: would change agent config files
   if (checking() || window()?.platform === "windows") return;
   const now = Date.now();
   self.hermesTried ??= new Map();
@@ -89,7 +89,7 @@ export function announceHermes(self, cx) {
   cx.spawn(async () => { await exec("sh", [script, ...due.map((t) => String(t.address))], { timeout: 15000 }).catch(() => null); });
 }
 
-export async function setupClaude(self, cx) {
+export async function setupClaude(self, cx) { return; // [local-safe] disabled: would change agent config files
   self.lastSetupClaudeAttempt = Date.now();
   if (self.isBusy(/claude/)) {
     self.pendingSetupClaude = true;
@@ -162,7 +162,7 @@ export async function setupClaude(self, cx) {
   self.pendingSetupClaude = !ok;
 }
 
-export async function setupAntigravity(self, cx) {
+export async function setupAntigravity(self, cx) { return; // [local-safe] disabled: would change agent config files
   self.lastSetupAntigravityAttempt = Date.now();
   if (self.isBusy(/antigravity|agy/)) {
     self.pendingSetupAntigravity = true;
@@ -237,7 +237,7 @@ export async function setupAntigravity(self, cx) {
   self.pendingSetupAntigravity = !ok;
 }
 
-export async function setupCodex(self, cx) {
+export async function setupCodex(self, cx) { return; // [local-safe] disabled: would change agent config files
   self.lastSetupCodexAttempt = Date.now();
   if (self.isBusy(/codex/)) {
     self.pendingSetupCodex = true;

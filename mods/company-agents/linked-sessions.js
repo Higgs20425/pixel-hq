@@ -101,7 +101,7 @@ async function findLiveGemini(row, request) {
   return JSON.parse(result.stdout);
 }
 
-export async function setupGeminiSessionHook() {
+export async function setupGeminiSessionHook() { return; // [local-safe] disabled: would change ~/.gemini/settings.json
   try {
     const result = await exec("printenv", ["GEMINI_CLI_HOME"], { timeout: 2000 });
     const customHome = result.code === 0 ? result.stdout.replace(/\r?\n$/, "") : "";

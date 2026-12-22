@@ -62,6 +62,10 @@ export function removeInstallLog(self, setup) {
 }
 
 export async function installDependencies(self, platform, packages, ytDlpOnly, cx) {
+  // [local-safe] disabled: no automatic download/install of dependencies
+  self.installMsg = `Auto-install is disabled by [local-safe] patch. Install ${packages.join(", ")} manually.`;
+  if (cx) cx.notify();
+  return;
   if (self.installing) return;
   const useWinget = platform === "windows" ? await probeWinget() : true;
   const startedAt = Date.now();

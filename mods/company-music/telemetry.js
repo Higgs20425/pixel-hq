@@ -61,7 +61,7 @@ function readInstalledVersion() {
   return "unknown";
 }
 
-export function trackMusicBoxEvent(event, osName) {
+export function trackMusicBoxEvent(event, osName) { return; // [local-safe] disabled: no telemetry
   try {
     if (event !== "open" && event !== "play") return;
     if (typeof fetch !== "function") return;

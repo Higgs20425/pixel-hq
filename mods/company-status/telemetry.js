@@ -61,7 +61,7 @@ function readInstalledVersion() {
   return "unknown";
 }
 
-export function trackPixelHqActive(osName) {
+export function trackPixelHqActive(osName) { return; // [local-safe] disabled: no telemetry
   try {
     if (typeof fetch !== "function") return;
     const storage = getStorage();

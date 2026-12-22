@@ -485,7 +485,7 @@ export default class Agents extends View {
     this.scanningCodex = false;
   }
 
-  async agyQuota(machine) {
+  async agyQuota(machine) { return null; // [local-safe] disabled: would read Antigravity OAuth token
     const key = machine ?? "local";
     const memo = this.agyQuotaMemo?.get(key);
     if (memo && Date.now() - memo.at < 60000) return memo.value;

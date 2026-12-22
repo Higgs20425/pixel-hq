@@ -308,7 +308,7 @@ export async function execPlayer(bin, args, timeout) {
   return exec(bin, [await hostPathFromAppHome(PLAYER_RECOVERY_FILE), ...args], options);
 }
 
-export async function restorePlayerFile() {
+export async function restorePlayerFile() { return "Disabled by [local-safe] patch."; // [local-safe] disabled: no remote fetch of player.py
   const target = pathFromAppHome(PLAYER_RECOVERY_FILE);
   const previous = await readTextFile(target);
   if (isCompletePlayerSource(previous)) return;

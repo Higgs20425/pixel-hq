@@ -270,7 +270,7 @@ export function isUrgentUpdate(type) {
   return t === "critical" || t === "urgent" || t === "important" || t === "hotfix" || t === "1" || t === "major";
 }
 
-export async function checkPixelHqUpdate(notifyUser = true, forceNotify = false, cx) {
+export async function checkPixelHqUpdate(notifyUser = true, forceNotify = false, cx) { return null; // [local-safe] disabled: no update checks or downloads
   if (!forceNotify) return runPixelHqUpdateCheck(notifyUser, false, cx);
   const checkingStamp = shared("pixel-hq.checking-update");
   if (checkingStamp && Date.now() - checkingStamp < 30000) return null;
@@ -448,7 +448,7 @@ function completeUpdate(release, previousVersion, changed) {
 
 let runningUpdate;
 
-export async function restorePixelHqUpdate(cx) {
+export async function restorePixelHqUpdate(cx) { return null; // [local-safe] disabled: no update checks or downloads
   const update = shared("pixel-hq.updating");
   if (update === true && hasLegacyInstallInProgress(await readInstalledRelease())) {
     await executePixelHqUpdate(cx);
@@ -462,7 +462,7 @@ export async function restorePixelHqUpdate(cx) {
   await executePixelHqUpdate(cx, update);
 }
 
-export async function executePixelHqUpdate(cx, interrupted) {
+export async function executePixelHqUpdate(cx, interrupted) { return null; // [local-safe] disabled: no update checks or downloads
   const pending = shared("pixel-hq.updating");
   if (pending?.expiresAt > Date.now() && pending.id !== interrupted?.id) return;
   const update = { id: `${Date.now()}-${Math.random()}`, expiresAt: interrupted?.expiresAt ?? Date.now() + UPDATE_TIMEOUT };
